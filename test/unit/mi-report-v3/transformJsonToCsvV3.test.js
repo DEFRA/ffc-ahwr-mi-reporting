@@ -564,7 +564,11 @@ describe("withdrawal field column mapping", () => {
 
   test("withdrawalDetails value maps to the correct column", () => {
     const result = transformEventToCsvV3(
-      makeWithdrawalEvent(randomUUID(), "withdrawalDetails", "Entered in error"),
+      makeWithdrawalEvent(
+        randomUUID(),
+        "withdrawalDetails",
+        "Entered in error",
+      ),
       mockContext,
     );
     expect(getColumnValues(result ?? "", ["withdrawalDetails"])).toEqual([
