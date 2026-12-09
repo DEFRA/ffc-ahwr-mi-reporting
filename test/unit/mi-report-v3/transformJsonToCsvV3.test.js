@@ -55,7 +55,7 @@ describe("transformEventToCsvV3", () => {
     const result = transformEventToCsvV3(event, mockContext);
 
     expect(result).toBe(
-      "123456,789123456,farmerApplyData-organisation,Session set for farmerApplyData and organisation.,TEMP-1234-ABCD,,,,,123456,0123456789,9876543210,Farmer Brown,Brown Cow Farm,brown@test.com.test,brownorg@test.com.test,Yorkshire Moors AB1 1AB United Kingdom,brown@test.com.test,2024-02-15T13:23:57.287Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+      "123456,789123456,farmerApplyData-organisation,Session set for farmerApplyData and organisation.,TEMP-1234-ABCD,,,,,123456,0123456789,9876543210,Farmer Brown,Brown Cow Farm,brown@test.com.test,brownorg@test.com.test,Yorkshire Moors AB1 1AB United Kingdom,brown@test.com.test,2024-02-15T13:23:57.287Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
     );
   });
 
@@ -73,7 +73,7 @@ describe("transformEventToCsvV3", () => {
     const result = transformEventToCsvV3(event, mockContext);
 
     expect(result).toBe(
-      `123456,${uuid},farmerApplyData-organisation,Session set for farmerApplyData and organisation.,TEMP-1234-ABCD,,,,,123456,0123456789,9876543210,Farmer Brown,Brown Cow Farm,brown@test.com.test,brownorg@test.com.test,Yorkshire Moors AB1 1AB United Kingdom,brown@test.com.test,2024-02-15T13:23:57.287Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,`,
+      `123456,${uuid},farmerApplyData-organisation,Session set for farmerApplyData and organisation.,TEMP-1234-ABCD,,,,,123456,0123456789,9876543210,Farmer Brown,Brown Cow Farm,brown@test.com.test,brownorg@test.com.test,Yorkshire Moors AB1 1AB United Kingdom,brown@test.com.test,2024-02-15T13:23:57.287Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,`,
     );
   });
 
@@ -109,7 +109,7 @@ describe("transformEventToCsvV3", () => {
     const result = transformEventToCsvV3(event, mockContext);
 
     expect(result).toBe(
-      "123456,789123456,application:status-updated:12,New stage execution has been created,AHWR-04DC-5073,,,,,,,,,,,,,someuser@email.com,2024-01-19T15:32:07.574Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,12,RECOMMENDED TO PAY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+      "123456,789123456,application:status-updated:12,New stage execution has been created,AHWR-04DC-5073,,,,,,,,,,,,,someuser@email.com,2024-01-19T15:32:07.574Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,12,RECOMMENDED TO PAY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
     );
   });
 
@@ -221,7 +221,7 @@ describe("transformEventToCsvV3", () => {
     const result = transformEventToCsvV3(event, mockContext);
 
     expect(result).toBe(
-      `123456,${uuid},application-flagged,Application flagged,,,,,,,,,,,,,,Jane Doe,2025-03-28T12:06:37.489Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,b6b76548-bd6e-45b3-b137-05d930004c9b,Declined multi herds agreement,true,,,,,,,,,,,,,,,,,,,,,,,,,,,,`,
+      `123456,${uuid},application-flagged,Application flagged,,,,,,,,,,,,,,Jane Doe,2025-03-28T12:06:37.489Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,b6b76548-bd6e-45b3-b137-05d930004c9b,Declined multi herds agreement,true,,,,,,,,,,,,,,,,,,,,,,,,,,,,,`,
     );
   });
 
@@ -260,7 +260,7 @@ describe("transformEventToCsvV3", () => {
     const result = transformEventToCsvV3(event, mockContext);
 
     expect(result).toBe(
-      `123456,${uuid},herd-created,Herd created,,,,,,,,,,,,,,Admin,2025-03-28T12:06:37.489Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,${tempHerdId},${herdId},1,Porkers,pigs,123456789,true,true,true,true,true,true,true,,,,,,,,,,,,,,`,
+      `123456,${uuid},herd-created,Herd created,,,,,,,,,,,,,,Admin,2025-03-28T12:06:37.489Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,${tempHerdId},${herdId},1,Porkers,pigs,123456789,true,true,true,true,true,true,true,,,,,,,,,,,,,,,`,
     );
   });
 
@@ -282,7 +282,7 @@ describe("transformEventToCsvV3", () => {
     const result = transformEventToCsvV3(event, mockContext);
 
     expect(result).toBe(
-      `123456,${uuid},application-created,Application created,,,,,,,,,,,,,,Admin,2025-03-28T12:06:37.489Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,`,
+      `123456,${uuid},application-created,Application created,,,,,,,,,,,,,,Admin,2025-03-28T12:06:37.489Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,`,
     );
   });
 
@@ -312,7 +312,7 @@ describe("transformEventToCsvV3", () => {
         const result = transformEventToCsvV3(event, mockContext);
 
         expect(result).toBe(
-          `123456,${uuid},claim-pigsGeneticSequencing,Session set for claim and pigsGeneticSequencing.,TEMP-CLAIM-HTPH-6CKK,IAHW-8UZM-S5CE,,,,,,,,,,,,peterevansu@snavereteps.com.test,2025-07-16T14:39:06.571Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,${label},,,,,,,,,,,`,
+          `123456,${uuid},claim-pigsGeneticSequencing,Session set for claim and pigsGeneticSequencing.,TEMP-CLAIM-HTPH-6CKK,IAHW-8UZM-S5CE,,,,,,,,,,,,peterevansu@snavereteps.com.test,2025-07-16T14:39:06.571Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,${label},,,,,,,,,,,,`,
         );
       },
     );
@@ -341,7 +341,7 @@ describe("transformEventToCsvV3", () => {
     const result = transformEventToCsvV3(event, mockContext);
 
     expect(result).toBe(
-      `123456,${uuid},claim-numberOfBloodSamples,Session set for claim and numberOfBloodSamples.,TEMP-CLAIM-HTPH-6CKK,IAHW-8UZM-S5CE,,,,,,,,,,,,peterevansu@snavereteps.com.test,2025-07-16T14:39:06.571Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,30,,,,,,,,,`,
+      `123456,${uuid},claim-numberOfBloodSamples,Session set for claim and numberOfBloodSamples.,TEMP-CLAIM-HTPH-6CKK,IAHW-8UZM-S5CE,,,,,,,,,,,,peterevansu@snavereteps.com.test,2025-07-16T14:39:06.571Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,30,,,,,,,,,,`,
     );
   });
 
@@ -367,7 +367,7 @@ describe("transformEventToCsvV3", () => {
     const result = transformEventToCsvV3(event, mockContext);
 
     expect(result).toBe(
-      `107663771,${uuid},scheme-schemeType,Session set for fundingSelection and selectedFunding.,,,,,,,,,,,,,,peterdancem@ecnadretepw.com.test,2026-04-28T14:50:31.444Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,IAHW,,,,,,,,`,
+      `107663771,${uuid},scheme-schemeType,Session set for fundingSelection and selectedFunding.,,,,,,,,,,,,,,peterdancem@ecnadretepw.com.test,2026-04-28T14:50:31.444Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,IAHW,,,,,,,,,`,
     );
   });
 
@@ -560,6 +560,49 @@ describe("withdrawal field column mapping", () => {
     expect(
       getColumnValues(result ?? "", ["withdrawalDiscoveryMethod"]),
     ).toEqual(["customerContactedRPA"]);
+  });
+
+  test("withdrawalDetails value maps to the correct column", () => {
+    const result = transformEventToCsvV3(
+      makeWithdrawalEvent(
+        randomUUID(),
+        "withdrawalDetails",
+        "Entered in error",
+      ),
+      mockContext,
+    );
+    expect(getColumnValues(result ?? "", ["withdrawalDetails"])).toEqual([
+      "Entered in error",
+    ]);
+  });
+
+  test("withdrawalDetails is empty when the event does not carry it", () => {
+    const result = transformEventToCsvV3(
+      makeWithdrawalEvent(randomUUID(), "withdrawalReason", "other"),
+      mockContext,
+    );
+    expect(getColumnValues(result ?? "", ["withdrawalDetails"])).toEqual([""]);
+  });
+
+  test("withdrawalDetails commas are replaced with spaces, as for every column", () => {
+    const result = transformEventToCsvV3(
+      makeWithdrawalEvent(randomUUID(), "withdrawalDetails", "first, second"),
+      mockContext,
+    );
+    expect(getColumnValues(result ?? "", ["withdrawalDetails"])).toEqual([
+      "first  second",
+    ]);
+  });
+
+  test("withdrawalDetails at a long length is kept in full", () => {
+    const longText = "a".repeat(5000);
+    const result = transformEventToCsvV3(
+      makeWithdrawalEvent(randomUUID(), "withdrawalDetails", longText),
+      mockContext,
+    );
+    expect(getColumnValues(result ?? "", ["withdrawalDetails"])).toEqual([
+      longText,
+    ]);
   });
 
   test("biosecurityImprovements value maps to the correct column", () => {
