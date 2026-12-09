@@ -132,6 +132,7 @@ const withdrawalColumns = [
   "withdrawalReason",
   "withdrawalDiscoveryMethod",
   "biosecurityImprovements",
+  "withdrawalDetails",
 ];
 
 const agreementStartDateColumns = ["agreementStartDate"];
@@ -288,6 +289,7 @@ function transformEventToCsvV3(event, context) {
     withdrawalReason,
     withdrawalDiscoveryMethod,
     biosecurityImprovements,
+    withdrawalDetails,
   } = data ?? {};
   const { sbi, farmerName, name, email, orgEmail, address, crn, frn } =
     organisation ?? {};
@@ -347,6 +349,7 @@ function transformEventToCsvV3(event, context) {
     withdrawalReason,
     withdrawalDiscoveryMethod,
     biosecurityImprovements,
+    withdrawalDetails,
   ];
 
   const agreementStartDateData = isAgreementStartDateColumnsEnabled()
