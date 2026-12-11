@@ -58,6 +58,7 @@ Each group must contain the following variables. Mark secrets with the lock icon
 | `SHAREPOINT_DOCUMENT_LIBRARY`           | No     | SharePoint document library name                                                                            |
 | `SHAREPOINT_DST_FOLDER`                 | No     | Destination folder path in SharePoint                                                                       |
 | `PAGE_SIZE`                             | No     | Number of records per page — defaults to `1000` if not set                                                  |
+| `WITHDRAWAL_REQUEST_ENABLED`            | No     | Feature toggle — `true` adds the `withdrawalDetails` column. Match the application backend                  |
 
 > **Note:** Each variable group must be linked to the pipeline. In the Library, open each group and under **Pipeline permissions** add the pipeline defined above.
 

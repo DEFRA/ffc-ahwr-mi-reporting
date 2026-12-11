@@ -8,6 +8,11 @@ function buildFeatureToggleConfig() {
     },
     poultryReleaseDate: Joi.string().optional(),
     agreementStartDateColumnsReleaseDate: Joi.string().allow("").optional(),
+    // An invalid value switches the column off rather than stopping the report
+    withdrawalRequestEnabled: Joi.boolean()
+      .optional()
+      .default(false)
+      .failover(false),
     useLocalEmulator: Joi.boolean().optional().default(false),
   });
 
@@ -19,6 +24,7 @@ function buildFeatureToggleConfig() {
     poultryReleaseDate: process.env.POULTRY_RELEASE_DATE,
     agreementStartDateColumnsReleaseDate:
       process.env.AGREEMENT_START_DATE_COLUMNS_RELEASE_DATE,
+    withdrawalRequestEnabled: process.env.WITHDRAWAL_REQUEST_ENABLED,
     useLocalEmulator: process.env.USE_LOCAL_EMULATOR,
   };
 
