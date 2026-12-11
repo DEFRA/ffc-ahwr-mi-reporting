@@ -8,10 +8,35 @@ describe("feature-toggle config", () => {
     jest.resetModules();
     process.env = { ...ORIGINAL_ENV };
     delete process.env.SHAREPOINT_ENABLED;
+    delete process.env.WITHDRAWAL_REQUEST_ENABLED;
   });
 
   afterAll(() => {
     process.env = ORIGINAL_ENV;
+  });
+
+  describe("withdrawalRequestEnabled", () => {
+    test("defaults to false when WITHDRAWAL_REQUEST_ENABLED is not set", () => {
+      const config = require(FEATURE_TOGGLE_PATH);
+
+      expect(config.withdrawalRequestEnabled).toBe(false);
+    });
+
+    test('is true when WITHDRAWAL_REQUEST_ENABLED is the string "true"', () => {
+      process.env.WITHDRAWAL_REQUEST_ENABLED = "true";
+
+      const config = require(FEATURE_TOGGLE_PATH);
+
+      expect(config.withdrawalRequestEnabled).toBe(true);
+    });
+
+    test('is false when WITHDRAWAL_REQUEST_ENABLED is the string "false"', () => {
+      process.env.WITHDRAWAL_REQUEST_ENABLED = "false";
+
+      const config = require(FEATURE_TOGGLE_PATH);
+
+      expect(config.withdrawalRequestEnabled).toBe(false);
+    });
   });
 
   describe("sharePoint.enabled", () => {

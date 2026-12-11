@@ -132,10 +132,12 @@ const withdrawalColumns = [
   "withdrawalReason",
   "withdrawalDiscoveryMethod",
   "biosecurityImprovements",
-  "withdrawalDetails",
 ];
 
 const agreementStartDateColumns = ["agreementStartDate"];
+
+// Kept last so that switching it on or off does not move any other column
+const withdrawalDetailsColumns = ["withdrawalDetails"];
 
 const isAgreementStartDateColumnsEnabled = () => {
   if (!config.agreementStartDateColumnsReleaseDate) {
@@ -155,6 +157,7 @@ const buildColumns = () => {
     ...poultryColumns,
     ...withdrawalColumns,
     ...(isAgreementStartDateColumnsEnabled() ? agreementStartDateColumns : []),
+    ...(config.withdrawalRequestEnabled ? withdrawalDetailsColumns : []),
   ];
 };
 
@@ -349,11 +352,15 @@ function transformEventToCsvV3(event, context) {
     withdrawalReason,
     withdrawalDiscoveryMethod,
     biosecurityImprovements,
-    withdrawalDetails,
   ];
 
   const agreementStartDateData = isAgreementStartDateColumnsEnabled()
     ? [getAgreementStartDate(type, updatedProperty, newValue)]
+    : [];
+
+  // Free text can contain line breaks, which would split the CSV row
+  const withdrawalDetailsData = config.withdrawalRequestEnabled
+    ? [withdrawalDetails?.replaceAll(/[\r\n]+/g, " ")]
     : [];
 
   return [
@@ -434,6 +441,7 @@ function transformEventToCsvV3(event, context) {
     ...poultryData,
     ...withdrawalData,
     ...agreementStartDateData,
+    ...withdrawalDetailsData,
   ]
     .map((item) => replaceCommasWithSpace(item))
     .join(",");
