@@ -37,6 +37,17 @@ describe("feature-toggle config", () => {
 
       expect(config.withdrawalRequestEnabled).toBe(false);
     });
+
+    test.each(["", "yes", "1", "$(WITHDRAWAL_REQUEST_ENABLED)"])(
+      "is false, without throwing, when WITHDRAWAL_REQUEST_ENABLED is the invalid value %p",
+      (value) => {
+        process.env.WITHDRAWAL_REQUEST_ENABLED = value;
+
+        const config = require(FEATURE_TOGGLE_PATH);
+
+        expect(config.withdrawalRequestEnabled).toBe(false);
+      },
+    );
   });
 
   describe("sharePoint.enabled", () => {

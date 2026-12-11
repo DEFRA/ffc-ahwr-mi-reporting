@@ -8,7 +8,11 @@ function buildFeatureToggleConfig() {
     },
     poultryReleaseDate: Joi.string().optional(),
     agreementStartDateColumnsReleaseDate: Joi.string().allow("").optional(),
-    withdrawalRequestEnabled: Joi.boolean().optional().default(false),
+    // An invalid value switches the column off rather than stopping the report
+    withdrawalRequestEnabled: Joi.boolean()
+      .optional()
+      .default(false)
+      .failover(false),
     useLocalEmulator: Joi.boolean().optional().default(false),
   });
 
