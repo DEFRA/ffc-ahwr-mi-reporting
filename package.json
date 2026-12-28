@@ -25,9 +25,9 @@
     "@azure/data-tables": "13.3.2",
     "@azure/identity": "^4.14.1",
     "@azure/storage-blob": "^12.13.0",
-    "@hapi/wreck": "^18.0.1",
+    "@hapi/wreck": "^18.1.4",
     "@pnp/nodejs-commonjs": "^2.15.0",
-    "joi": "18.3.1",
+    "joi": "18.3.2",
     "moment": "2.31.0"
   },
   "overrides": {
